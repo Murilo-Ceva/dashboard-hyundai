@@ -90,7 +90,7 @@ function hyNotice(msg,baseMissing=false){
 async function hyRestoreBase(){
  const id=hySession(false),rev=hyInputRevision;if(!id)return false;
  try{const v=await hyStore('readonly',s=>s.get(id));if(!v||Date.now()-v.cachedAt>hyCacheAge||DATA.length||rev!==hyInputRevision)return false;
-  loadText(v.text,{...v.meta,mode:'cache-aba'});hyNotice('Base restaurada nesta aba. Confira a data de atualização antes de usar o boletim.');return true;
+  loadText(v.text,{...v.meta,mode:'cache-aba'});document.body.classList.remove('hy-loading');hyNotice('Base restaurada nesta aba. Confira a data de atualização antes de usar o boletim.');return true;
  }catch{return false;}
 }
 async function hyResume(auto){
